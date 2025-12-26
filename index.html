@@ -1,0 +1,353 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Портфолио — Никита Егоров</title>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-color: #ffffff;
+      --text-color: #000000;
+      --accent-color: #00ff00;
+      --card-bg: #f0f0f0;
+      --header-bg: #1a1a1a;
+      --footer-bg: #222;
+      --shadow: rgba(0, 0, 0, 0.1);
+    }
+
+    .dark-theme {
+      --bg-color: #0a0a0a;
+      --text-color: #00ff00;
+      --accent-color: #00cc00;
+      --card-bg: #151515;
+      --header-bg: #000;
+      --footer-bg: #0d0d0d;
+      --shadow: rgba(0, 255, 0, 0.1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Roboto', sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      line-height: 1.6;
+      transition: background-color 0.5s ease, color 0.5s ease;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Share Tech Mono', monospace;
+      margin-bottom: 1rem;
+      color: var(--accent-color);
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 2rem;
+      background-color: var(--header-bg);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 12px var(--shadow);
+    }
+
+    .logo {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 1.8rem;
+      color: var(--accent-color);
+      text-decoration: none;
+      animation: flicker 3s infinite alternate;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 1.5rem;
+    }
+
+    nav a {
+      color: var(--text-color);
+      text-decoration: none;
+      font-weight: 300;
+      position: relative;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: var(--accent-color);
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--accent-color);
+      transition: width 0.3s ease;
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    .theme-toggle {
+      background: transparent;
+      border: 1px solid var(--accent-color);
+      color: var(--accent-color);
+      padding: 0.4rem 0.8rem;
+      cursor: pointer;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.9rem;
+      transition: all 0.3s;
+    }
+
+    .theme-toggle:hover {
+      background: var(--accent-color);
+      color: var(--bg-color);
+    }
+
+    main {
+      max-width: 1000px;
+      margin: 3rem auto;
+      padding: 0 2rem;
+    }
+
+    .hero {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+      margin-bottom: 3rem;
+    }
+
+    .hero-text h1 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .hero-text p {
+      margin-bottom: 1rem;
+      max-width: 600px;
+    }
+
+    .hero-image {
+      width: 200px;
+      height: 200px;
+      border: 2px solid var(--accent-color);
+      border-radius: 8px;
+      overflow: hidden;
+      animation: pulse 4s infinite;
+    }
+
+    .hero-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    section {
+      margin-bottom: 2.5rem;
+      padding: 1.5rem;
+      background: var(--card-bg);
+      border: 1px solid rgba(0,255,0,0.2);
+      border-radius: 4px;
+      animation: fadeInUp 0.8s ease forwards;
+      opacity: 0;
+    }
+
+    section:nth-child(1) { animation-delay: 0.2s; }
+    section:nth-child(2) { animation-delay: 0.4s; }
+    section:nth-child(3) { animation-delay: 0.6s; }
+    section:nth-child(4) { animation-delay: 0.8s; }
+
+    ul, ol {
+      padding-left: 1.5rem;
+      margin: 0.8rem 0;
+    }
+
+    li {
+      margin-bottom: 0.5rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      background: var(--footer-bg);
+      margin-top: 4rem;
+      font-size: 0.9rem;
+      color: var(--accent-color);
+      font-family: 'Share Tech Mono', monospace;
+    }
+
+    @keyframes flicker {
+      0%, 19%, 21%, 23%, 25%, 54%, 56%, 58%, 60%, 62%, 64%, 66%, 68%, 70%, 72%, 74%, 76%, 78%, 80%, 82%, 84%, 86%, 88%, 90%, 92%, 94%, 96%, 98%, 100% {
+        opacity: 1;
+      }
+      20%, 24%, 55%, 59%, 71%, 75%, 85%, 95% {
+        opacity: 0.8;
+      }
+    }
+
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(0, 255, 0, 0.4); }
+      50% { box-shadow: 0 0 0 10px rgba(0, 255, 0, 0); }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .hero {
+        flex-direction: column;
+        text-align: center;
+      }
+      nav ul {
+        flex-direction: column;
+        gap: 1rem;
+      }
+      header {
+        flex-direction: column;
+        gap: 1rem;
+      }
+    }
+  </style>
+</head>
+<body class="light-theme">
+  <header>
+    <a href="#" class="logo">ЕГОРОВ НИКИТА</a>
+    <nav>
+      <ul>
+        <li><a href="#about">Обо мне</a></li>
+        <li><a href="#skills">Навыки</a></li>
+        <li><a href="#projects">Проекты</a></li>
+        <li><a href="#dreams">Мечты</a></li>
+      </ul>
+    </nav>
+    <button class="theme-toggle" id="themeToggle">Сменить тему</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-text">
+        <h1>ПОРТФОЛИО</h1>
+        <p>Привет! Меня зовут Никита Егоров, мне 14 лет, я из города Каменск-Уральский. Учусь в школе программирования KIBERone и создаю своё цифровое будущее уже сегодня.</p>
+      </div>
+      <div class="hero-image">
+        <img src="nikita.jpg" alt="Никита Егоров">
+      </div>
+    </section>
+
+    <section id="about">
+      <h2>ОБО МНЕ</h2>
+      <p>Я увлечённый ученик, который с 14 лет погружён в мир программирования. Мои основные направления:</p>
+      <ul>
+        <li><strong>Python</strong> — для автоматизации и анализа</li>
+        <li><strong>JavaScript + React</strong> — для создания интерактивных веб-приложений</li>
+        <li><strong>PHP + SQL</strong> — для backend и работы с базами данных</li>
+        <li><strong>Go (Golang)</strong> — для изучения высокопроизводительных систем</li>
+      </ul>
+      <p>Я верю, что код — это не только про логику, но и про творчество, помощь другим и решение реальных задач.</p>
+    </section>
+
+    <section id="skills">
+      <h2>МОИ КАЧЕСТВА</h2>
+      <ul>
+        <li>Умный и грамотный (никогда не использую «аффтар» 😄)</li>
+        <li>Добрый, щедрый и неконфликтный — никогда никого не бил</li>
+        <li>Очень скромный (но при этом не боюсь показывать свои проекты!)</li>
+        <li>Надёжный друг и командный игрок</li>
+        <li>Стремлюсь к знаниям, а не к хвастовству</li>
+      </ul>
+    </section>
+
+    <section id="projects">
+      <h2>ПРОЕКТЫ</h2>
+      <p>Пока я сосредоточен на обучении, но уже делаю первые шаги:</p>
+      <ul>
+        <li>Пишу небольшие программы на Python и JavaScript</li>
+        <li>Изучаю, как создавать базы данных и управлять ими через SQL</li>
+        <li>Тестирую идеи для простых, но полезных приложений</li>
+      </ul>
+      <p><em>Скоро: первые проекты на GitHub и личная веб-страница!</em></p>
+    </section>
+
+    <section id="dreams">
+      <h2>МОИ МЕЧТЫ</h2>
+      <ul>
+        <li>Зарабатывать на том, что люблю — программировании</li>
+        <li>Иметь верных и интересных друзей, с которыми можно создавать крутые проекты</li>
+        <li>Однажды позволить себе крутую машину... но только после того, как построю успешную карьеру!</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 Никита Егоров — создатель этого сайта и будущий IT-специалист</p>
+  </footer>
+
+  <script>
+    // Смена темы
+    const themeToggle = document.getElementById('themeToggle');
+    const body = document.body;
+
+    // Проверка сохранённой темы
+    const savedTheme = localStorage.getItem('theme') || 'light';
+    if (savedTheme === 'dark') {
+      body.classList.add('dark-theme');
+      body.classList.remove('light-theme');
+      themeToggle.textContent = 'Светлая тема';
+    } else {
+      body.classList.add('light-theme');
+      body.classList.remove('dark-theme');
+      themeToggle.textContent = 'Тёмная тема';
+    }
+
+    themeToggle.addEventListener('click', () => {
+      if (body.classList.contains('dark-theme')) {
+        body.classList.remove('dark-theme');
+        body.classList.add('light-theme');
+        localStorage.setItem('theme', 'light');
+        themeToggle.textContent = 'Тёмная тема';
+      } else {
+        body.classList.remove('light-theme');
+        body.classList.add('dark-theme');
+        localStorage.setItem('theme', 'dark');
+        themeToggle.textContent = 'Светлая тема';
+      }
+    });
+
+    // Плавная прокрутка
+    document.querySelectorAll('nav a').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const targetId = this.getAttribute('href');
+        const targetSection = document.querySelector(targetId);
+        window.scrollTo({
+          top: targetSection.offsetTop - 80,
+          behavior: 'smooth'
+        });
+      });
+    });
+  </script>
+</body>
+</html>
+
+
